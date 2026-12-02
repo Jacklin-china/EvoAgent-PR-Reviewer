@@ -1,0 +1,40 @@
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Environment variables, secrets & private keys
+.env
+.env.*
+!.env.example
+webhook-secret.txt
+*secret*.txt
+*.pem
+*.key
+*.p12
+
+# Local databases & binary tools
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+cloudflared.exe
+*.exe
+
+# IDE, OS & local assistant workspace files
+.idea/
+.vscode/
+.workbuddy/
+.DS_Store
+Thumbs.db
+*.log
