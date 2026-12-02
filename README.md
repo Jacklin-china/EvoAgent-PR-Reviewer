@@ -18,9 +18,22 @@
 [GitHub 接入](#-github-webhook-接入) •
 [API 速查](#-api-速查) •
 [Skill 插件](#-agent-skills-体系) •
-[评测与自进化](#-评测与自进化)
+[评测与自进化](#-评测与自进化) •
+[常见问题](#-常见问题-faq)
 
 </div>
+
+---
+
+## 📖 Overview (English)
+
+EvoAgent PR Reviewer is a self-hosted, self-evolving multi-agent pull-request review and repair service written in Python 3.11. It runs without any third-party agent orchestration framework: a hand-written runtime manages step and time budgets, node-level retries, checkpoints, and cooperative cancellation.
+
+Every finding must pass a four-part deterministic gate — changed-line anchoring, exact evidence with call chains, a confidence threshold, and an actionable fix or test suggestion — so hallucinated or out-of-diff comments are rejected before they reach the report. A feedback loop turns false positives, missed issues, and rejected patches into candidate prompt or `SKILL.md` revisions, which are only promoted after replaying an offline validation set plus a holdout set without metric regression.
+
+It ships with SQLite plus an in-process worker pool for a zero-dependency local start, and switches to PostgreSQL plus Redis Streams (ACK, leases, exponential backoff, dead-letter queue) through environment variables for production. Deployment options cover local Python, Docker Compose, and GitHub Webhook integration.
+
+> 中文读者可直接阅读下方章节；文档主体为中文，关键接口与配置项保留英文原名。
 
 ---
 
@@ -116,6 +129,8 @@ EvoAgent-PR-Reviewer/
 ├── Dockerfile & docker-compose.yml # 生产级容器编排（App + PostgreSQL 16 + Redis 7）
 ├── .env.example               # 完整环境变量说明模板
 ├── RUN-LOCAL.md               # Windows / macOS / Linux 本地运行极简指南
+├── CHANGELOG.md               # 版本更新日志（Keep a Changelog 格式）
+├── CODE_OF_CONDUCT.md         # 社区行为准则
 └── requirements.txt           # 极简运行时依赖（仅 6 个核心包）
 ```
 
@@ -266,10 +281,60 @@ python scripts/compare_review_engines.py evaluation_data/pr_diff_100.jsonl --lim
 
 ---
 
+## ❓ 常见问题 (FAQ)
+
+<details>
+<summary><b>本项目与「把 Diff 直接丢给大模型」的区别是什么？</b></summary>
+
+模型输出不直接成为结论。所有候选问题必须经过 `FindingGate` 四重校验（新增行锚定、证据与调用链、置信度阈值、修复或测试建议），未通过的候选会被丢弃；同时 `Critic` 在不告知问题来源的前提下盲审，用于发现反例和证据缺口。审查还受步数、时间与 Token 预算约束，超额即暂停而非无限循环。
+</details>
+
+<details>
+<summary><b>需要 GitHub App 吗？支持哪些模型提供方？</b></summary>
+
+不需要 GitHub App。使用仓库 Webhook + Fine-grained PAT 即可接收 `pull_request` 事件并回写评论。模型侧支持 `deepseek`、`openrouter-deepseek-free`、`openrouter-free`，以及任意 OpenAI 兼容端点（`custom`）；切换仅需修改 `.env`。审查过程必须调用模型 API，完全离线场景仅适用于运行内置模拟模型的单元测试。
+</details>
+
+<details>
+<summary><b>如何控制调用成本与超时风险？</b></summary>
+
+`MeteredClient` 在每批请求前预扣 Token 预算，额度耗尽后任务进入 `PAUSED_BUDGET` 并保留已完成批次，追加额度可从中断处续跑；单份 Diff 默认上限 `1 MiB`，`agentic` 模式默认单次 `8` 步 / `120` 秒。上述阈值均可在 `.env` 中调整。
+</details>
+
+<details>
+<summary><b>支持非 Python 仓库吗？</b></summary>
+
+支持。审查链路以统一 Diff、行号锚定、Git 历史与确定性 Scanner 规则为基础，语言无关。需要说明的是，`ast_analyze` / `symbol` 等深度取证工具当前基于 Python 标准库 `ast` 实现，因此 Python 仓库的符号级定位最精确；其他语言更多依赖文本级取证与模型推理。
+</details>
+
+<details>
+<summary><b>代码与数据会被发送到哪里？</b></summary>
+
+仅发送到你在 `.env` 中自行配置的模型端点。服务本身无外部遥测上报，记忆按租户与仓库隔离存储（SQLite 或自建 PostgreSQL），审计日志不可变。若暴露公网，请务必开启 `EVOAGENT_AUTH_REQUIRED=true` 并配置独立强密钥，详见 [SECURITY.md](SECURITY.md)。
+</details>
+
+<details>
+<summary><b>项目当前处于什么阶段？</b></summary>
+
+`v1.0.0` 为可运行的公开版本，核心审查链路、自进化门禁与双后端部署均已具备并有自动化测试覆盖（84 个用例）。接口与 Skill 协议仍可能演进，升级前请关注 [CHANGELOG.md](CHANGELOG.md)。
+</details>
+
+---
+
 ## 📚 延伸阅读 & 开源协议
 
 - 🏗️ [系统深度架构设计](docs/ARCHITECTURE.md)
 - 💻 [本地快速运行指南](RUN-LOCAL.md)
+- 📋 [版本更新日志](CHANGELOG.md)
 - 🤝 [贡献与扩展 Skill 指南](CONTRIBUTING.md)
+- 🌱 [社区行为准则](CODE_OF_CONDUCT.md)
 - 🔐 [安全配置与漏洞上报策略](SECURITY.md)
 - 📄 本项目基于 [MIT License](LICENSE) 开源。
+
+---
+
+<div align="center">
+
+如果这个项目对你的代码审查流程有帮助，欢迎点一个 ⭐ Star 关注后续更新。
+
+</div>

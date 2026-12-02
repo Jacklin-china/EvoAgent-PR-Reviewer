@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 本地运行与部署问题
+    url: https://github.com/Jacklin-china/EvoAgent-PR-Reviewer/blob/main/RUN-LOCAL.md
+    about: 启动失败、依赖安装、Docker Compose 与 Webhook 配置，请先查阅运行指南。
+  - name: 架构与实现疑问
+    url: https://github.com/Jacklin-china/EvoAgent-PR-Reviewer/blob/main/docs/ARCHITECTURE.md
+    about: 关于运行时、门禁、分批计量与自进化闭环的设计细节，请先阅读架构文档。
+  - name: 安全漏洞上报
+    url: https://github.com/Jacklin-china/EvoAgent-PR-Reviewer/blob/main/SECURITY.md
+    about: 请勿在公开 Issue 中披露安全漏洞，请按安全策略私下上报。
