@@ -1,7 +1,7 @@
 # PostgreSQL 驱动，binary extra 提供预构建运行依赖。
 psycopg[binary]>=3.1,<4
 # Redis Streams 队列客户端。
-redis>=5,<7
+redis>=8.2.0,<9
 # GitHub App 私钥签名所需的 JWT 与加密支持。
 PyJWT[crypto]>=2.8,<3
 # 执行追踪 SDK 及下方 OTLP HTTP 导出器。
