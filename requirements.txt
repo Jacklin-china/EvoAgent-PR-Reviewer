@@ -8,4 +8,4 @@ PyJWT[crypto]>=2.8,<3
 opentelemetry-sdk>=1.24,<2
 opentelemetry-exporter-otlp-proto-http>=1.24,<2
 # 解析 SKILL.md 的 YAML frontmatter 元数据。
-PyYAML>=5.4,<7
+PyYAML>=6.0.4,<7
