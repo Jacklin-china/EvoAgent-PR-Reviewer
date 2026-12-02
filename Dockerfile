@@ -1,5 +1,5 @@
 # 使用项目目标 Python 版本构建精简运行镜像。
-FROM python:3.11-slim
+FROM python:3.15-slim
 
 # 禁止生成字节码文件，并让日志立即写到标准输出。
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
