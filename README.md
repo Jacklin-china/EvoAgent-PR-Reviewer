@@ -9,6 +9,8 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Architecture](https://img.shields.io/badge/Architecture-Zero--Framework%20Multi--Agent-6f42c1)](#-系统架构)
 [![Docker](https://img.shields.io/badge/Docker-Compose%20Ready-2496ED?logo=docker&logoColor=white)](docker-compose.yml)
+[![Release](https://img.shields.io/github/v/release/Jacklin-china/EvoAgent-PR-Reviewer?color=6f42c1&label=release)](https://github.com/Jacklin-china/EvoAgent-PR-Reviewer/releases)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
 
 [核心特性](#-核心特性-why-evoagent) •
