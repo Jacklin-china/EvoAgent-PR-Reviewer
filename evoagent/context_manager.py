@@ -301,12 +301,14 @@ class ContextManager:
         preserve_diff: bool = False,
     ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         system_tokens = estimate_tokens(system_prompt)
+        # 输出预留不得超过窗口的一半，否则小窗口下会把输入预算压到 Diff 预算之下。
+        output_reservation = max(256, min(int(max_output_tokens), self.context_window_tokens // 2))
         # 先扣除系统提示、预期输出与缓冲量，再确定可发送的输入上限。
         hard_input_limit = max(
             512,
             min(
                 self.input_token_budget,
-                self.context_window_tokens - max(256, max_output_tokens) - system_tokens - 512,
+                self.context_window_tokens - output_reservation - system_tokens - 512,
             ),
         )
         tools_tokens = estimate_tokens(tools)
